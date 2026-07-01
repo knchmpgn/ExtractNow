@@ -1,0 +1,115 @@
+<Window x:Class="ExtractNow.Views.SettingsWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Settings" Width="600" MinWidth="600" WindowStartupLocation="CenterOwner" SizeToContent="Height" ResizeMode="NoResize"
+    Icon="/assets/settings.ico">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        
+
+        <GroupBox Grid.Row="1" Header="Progress window" Margin="0,0,0,12" Style="{StaticResource ModernGroupBox}">
+            <StackPanel>
+                <CheckBox x:Name="ShowOnAssocCheck"
+                          Content="Show progress window when launched by double-click"
+                          Style="{StaticResource ModernCheckBox}"/>
+                <CheckBox x:Name="ShowTrayIconCheck"
+                          Content="Show tray icon while extracting (with progress)"
+                          Style="{StaticResource ModernCheckBox}"/>
+                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                    <TextBlock Text="Show window if archive ≥" VerticalAlignment="Center" FontFamily="Segoe UI" FontSize="14" Foreground="{DynamicResource ControlText}"/>
+                    <TextBox x:Name="ThresholdMbBox" Width="80" Margin="8,0,8,0" Style="{StaticResource ModernTextBox}" HorizontalAlignment="Center"/>
+                    <TextBlock Text="MB" VerticalAlignment="Center" FontFamily="Segoe UI" FontSize="14" Foreground="{DynamicResource ControlText}"/>
+                </StackPanel>
+
+                <Separator Margin="0,10,0,10" Background="{DynamicResource GroupBoxBorder}"/>
+                <CheckBox x:Name="OpenFolderOnCompleteCheck"
+                          Content="Open the extracted folder automatically"
+                          Style="{StaticResource ModernCheckBox}"/>
+                <CheckBox x:Name="ReuseExplorerWindowsCheck"
+                          Content="Open extracted folder in the same Explorer window"
+                          ToolTip="When enabled, folders open in the current Explorer window instead of a new one"
+                          Style="{StaticResource ModernCheckBox}"/>
+                <CheckBox x:Name="DeleteArchiveCheck"
+                          Content="Delete archive file after extraction completes"
+                          ToolTip="When enabled, the original archive file will be automatically deleted after successful extraction."
+                          Style="{StaticResource ModernCheckBox}"/>
+                <CheckBox x:Name="CloseAppAfterExtractionCheck"
+                          Content="Close ExtractNow after extraction"
+                          Style="{StaticResource ModernCheckBox}"/>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Archive Size Threshold -->
+        <GroupBox Grid.Row="2" Header="Archive size threshold" Margin="0,0,0,12" Style="{StaticResource ModernGroupBox}">
+            <StackPanel>
+                <CheckBox x:Name="EnableSizeThresholdCheck"
+                          Content="Enable size threshold (skip extraction for large archives)"
+                          Style="{StaticResource ModernCheckBox}"/>
+                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                    <TextBlock Text="Maximum archive size:" VerticalAlignment="Center" FontFamily="Segoe UI" FontSize="14" Foreground="{DynamicResource ControlText}"/>
+                    <TextBox x:Name="MaxArchiveSizeMBBox" Width="80" Margin="8,0,8,0" Style="{StaticResource ModernTextBox}" HorizontalAlignment="Center"/>
+                    <TextBlock Text="MB" VerticalAlignment="Center" FontFamily="Segoe UI" FontSize="14" Foreground="{DynamicResource ControlText}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <TextBlock Text="When threshold exceeded, open with:" VerticalAlignment="Center" Margin="0,0,8,0" FontFamily="Segoe UI" FontSize="14" Foreground="{DynamicResource ControlText}"/>
+                    <ComboBox x:Name="OversizedActionCombo" Width="150" Style="{StaticResource ModernComboBox}">
+                          <ComboBoxItem Content="Explorer" Tag="Explorer" FontFamily="Segoe UI" FontSize="14" Foreground="{DynamicResource ControlText}"/>
+                        <ComboBoxItem Content="7-Zip" Tag="7-Zip" FontFamily="Segoe UI" FontSize="14" Foreground="{DynamicResource ControlText}"/>
+                    </ComboBox>
+                </StackPanel>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- 7-Zip location selector -->
+        <GroupBox Grid.Row="3" Header="7-Zip location" Margin="0,0,0,12" Style="{StaticResource ModernGroupBox}">
+            <StackPanel>
+                <TextBox x:Name="SevenZipPathBox" HorizontalAlignment="Stretch"
+                         ToolTip="Custom 7-Zip folder (leave empty to use bundled 7-Zip binaries)."
+                         Style="{StaticResource ModernTextBox}" FontFamily="Segoe UI" FontSize="14"/>
+                <Grid Margin="0,8,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Leave empty to use bundled 7-Zip binaries" 
+                               VerticalAlignment="Center"
+                               Foreground="#888888"
+                               FontFamily="Segoe UI"
+                               FontSize="12"/>
+                    <Button Grid.Column="1" Content="Select..." Width="120" Margin="8,0,8,0" Click="SelectSevenZip_Click" Style="{StaticResource ModernButton}"/>
+                    <Button Grid.Column="2" Content="Restore default" Width="120" Click="RestoreSevenZip_Click" Style="{StaticResource ModernButton}"/>
+                </Grid>
+            </StackPanel>
+        </GroupBox>
+
+        <GroupBox Grid.Row="4" Header="Miscellaneous" Margin="0,0,0,12" Style="{StaticResource ModernGroupBox}">
+            <StackPanel>
+                <CheckBox x:Name="RestoreDefaultWindowSizeCheck"
+                          Content="Restore original window size on restart"
+                          ToolTip="When enabled, the main window will open at default size (720x580) each time you start the app."
+                          Style="{StaticResource ModernCheckBox}"/>
+                <CheckBox x:Name="ShowNotificationOnCompleteCheck"
+                          Content="Show Windows notification when extraction completes"
+                          Style="{StaticResource ModernCheckBox}"/>
+            </StackPanel>
+        </GroupBox>
+
+        <Grid Grid.Row="5" Margin="0,8,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Save" Width="100" Click="Save_Click" IsDefault="True" Style="{StaticResource ModernButton}"/>
+                <Button Content="Close" Width="100" Click="Close_Click" Margin="8,0,0,0" IsCancel="True" Style="{StaticResource ModernButton}"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

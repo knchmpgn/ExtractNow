@@ -1,0 +1,36 @@
+<Window x:Class="ExtractNow.Views.FileAssociationsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="File Type Associations" Width="500" MinWidth="500" MaxHeight="600" WindowStartupLocation="CenterOwner" SizeToContent="Height" ResizeMode="NoResize"
+        Icon="/assets/settings.ico">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,12"
+                   Text="Select archive file types to associate with ExtractNow"/>
+
+        <TextBlock Grid.Row="1" FontSize="14" Foreground="Gray" Margin="0,0,0,12"
+                   Text="Choose which archive formats ExtractNow should open by default.
+File associations require user interaction with Windows for security reasons."/>
+
+        <ScrollViewer Grid.Row="2" Margin="0,0,0,12" Padding="0">
+            <StackPanel x:Name="fileTypesStackPanel">
+                <!-- Each file type will be represented by a CheckBox -->
+                <!-- This will be populated dynamically in the code-behind -->
+            </StackPanel>
+        </ScrollViewer>
+
+        <Grid Grid.Row="3" Margin="0,12,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="applyButton" Content="Apply Associations" Width="140" Click="Apply_Click" IsDefault="True" Margin="0,0,8,0" Style="{StaticResource ModernButton}"/>
+                <Button Content="Reset to Default" Width="140" Click="Reset_Click" Margin="0,0,8,0" Style="{StaticResource ModernButton}"/>
+                <Button Content="Close" Width="100" Click="Close_Click" Style="{StaticResource ModernButton}"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

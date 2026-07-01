@@ -1,0 +1,20 @@
+<Window x:Class="ExtractNow.Views.RegistrationStatusWindow"
+         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+         Title="Association status" SizeToContent="WidthAndHeight" ResizeMode="NoResize"
+         WindowStartupLocation="CenterOwner">
+    <Border Padding="16" CornerRadius="6" Background="{DynamicResource WindowFrameBackground}" BorderBrush="{DynamicResource GroupBoxBorder}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <TextBlock x:Name="TitleText" FontSize="16" FontWeight="SemiBold" FontFamily="Segoe UI" Foreground="{DynamicResource ControlText}"/>
+            <TextBlock x:Name="StatusText" Grid.Row="1" Margin="0,8,0,0" FontFamily="Segoe UI" FontSize="14" Foreground="{DynamicResource ControlText}"/>
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                <Button Content="Close" Width="100" IsDefault="True" Click="Close_Click" Style="{StaticResource ModernButton}"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>
