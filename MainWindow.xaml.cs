@@ -470,6 +470,14 @@ namespace ExtractNow
             string? password = null;
             bool firstAttempt = true;
 
+            // If the main window is hidden (e.g. launched via file association), show it
+            // so the password prompt dialog has a visible owner and can appear on screen.
+            if (!IsVisible)
+            {
+                Show();
+                Activate();
+            }
+
             while (true)
             {
                 var passwordWnd = new Views.PasswordPromptWindow
