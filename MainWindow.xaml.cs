@@ -470,6 +470,11 @@ namespace ExtractNow
             string? password = null;
             bool firstAttempt = true;
 
+            // Close the native shell progress dialog first so it doesn't obstruct
+            // the password prompt or cause UI confusion.
+            progressWnd?.Close();
+            progressWnd = null;
+
             // If the main window is hidden (e.g. launched via file association), show it
             // so the password prompt dialog has a visible owner and can appear on screen.
             if (!IsVisible)
