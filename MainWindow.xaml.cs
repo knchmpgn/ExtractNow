@@ -437,21 +437,37 @@ namespace ExtractNow
 
             if (_settings.DeleteArchiveAfterExtraction)
             {
-                try
+                // Attempt to move the archive to Recycle Bin with retries to handle
+                // transient file locks held by the extraction process or other apps.
+                const int maxAttempts = 5;
+                int attempt = 0;
+                bool deleted = false;
+                while (attempt < maxAttempts && !deleted)
                 {
-                    await Task.Delay(500);
-                    if (File.Exists(archivePath))
+                    attempt++;
+                    try
                     {
-                        FileSystem.DeleteFile(
-                            archivePath,
-                            UIOption.OnlyErrorDialogs,
-                            RecycleOption.SendToRecycleBin);
-                        AppendLog("Archive moved to Recycle Bin.");
+                        // Small backoff to allow handles to be released
+                        await Task.Delay(250 * attempt);
+                        if (File.Exists(archivePath))
+                        {
+                            FileSystem.DeleteFile(
+                                archivePath,
+                                UIOption.OnlyErrorDialogs,
+                                RecycleOption.SendToRecycleBin);
+                            AppendLog("Archive moved to Recycle Bin.");
+                        }
+                        deleted = true;
                     }
-                }
-                catch (Exception ex)
-                {
-                    AppendLog($"Failed to move archive to Recycle Bin: {ex.Message}");
+                    catch (Exception ex)
+                    {
+                        AppendLog($"Attempt {attempt}: Failed to move archive to Recycle Bin: {ex.Message}");
+                        // Continue retrying for IO-related errors
+                        if (attempt >= maxAttempts)
+                        {
+                            AppendLog("Giving up on moving archive to Recycle Bin after multiple attempts.");
+                        }
+                    }
                 }
             }
 
@@ -475,21 +491,20 @@ namespace ExtractNow
             progressWnd?.Close();
             progressWnd = null;
 
-            // If the main window is hidden (e.g. launched via file association), show it
-            // so the password prompt dialog has a visible owner and can appear on screen.
-            if (!IsVisible)
-            {
-                Show();
-                Activate();
-            }
-
+            // Do not force the main window to show just to own the password dialog.
+            // If the main window is visible, center the prompt on the owner; otherwise
+            // show the prompt centered on the screen without an owner so we don't
+            // unexpectedly surface the main window when launched via file association.
             while (true)
             {
                 var passwordWnd = new Views.PasswordPromptWindow
                 {
-                    Owner = this,
-                    WindowStartupLocation = WindowStartupLocation.CenterOwner
+                    WindowStartupLocation = IsVisible ? WindowStartupLocation.CenterOwner : WindowStartupLocation.CenterScreen
                 };
+                if (IsVisible)
+                {
+                    passwordWnd.Owner = this;
+                }
 
                 if (!firstAttempt)
                 {
