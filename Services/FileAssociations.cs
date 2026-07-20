@@ -488,7 +488,16 @@ namespace ExtractNow.Services
                 k1.SetValue(null, friendly);
                 using (var icon = k1.CreateSubKey("DefaultIcon"))
                 {
-                    icon?.SetValue(null, iconPath);
+                    // Use an explicit index of 0 so Explorer reliably reads the icon resource.
+                    // Storing as "<path>,0" is the common format for DefaultIcon values.
+                    try
+                    {
+                        icon?.SetValue(null, iconPath + ",0");
+                    }
+                    catch
+                    {
+                        icon?.SetValue(null, iconPath);
+                    }
                 }
                 using (var cmd = k1.CreateSubKey("shell\\open\\command"))
                 {
