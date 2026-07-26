@@ -12,7 +12,6 @@ namespace ExtractNow.Services
 
         public class Settings
         {
-            public bool ShowWindowOnAssociationLaunch { get; set; } = false; // default: don't show window
             public int ShowWindowThresholdMB { get; set; } = 0; // 0 means disabled
             public bool ShowTrayIconDuringExtraction { get; set; } = false; // default: don't show tray icon unless enabled
             public string? SevenZipPath { get; set; } = null; // null/empty -> use app default folder
@@ -47,11 +46,7 @@ namespace ExtractNow.Services
             _settings = Load();
         }
 
-        public bool ShowWindowOnAssociationLaunch
-        {
-            get => _settings.ShowWindowOnAssociationLaunch;
-            set { _settings.ShowWindowOnAssociationLaunch = value; Save(); }
-        }
+        // NOTE: native progress dialog on association launch is always enabled now; no setting required.
 
         public int ShowWindowThresholdMB
         {

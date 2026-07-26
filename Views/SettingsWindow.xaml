@@ -19,9 +19,6 @@
 
         <GroupBox Grid.Row="1" Header="Progress window" Margin="0,0,0,12" Style="{StaticResource ModernGroupBox}">
             <StackPanel>
-                <CheckBox x:Name="ShowOnAssocCheck"
-                          Content="Show progress window when launched by double-click"
-                          Style="{StaticResource ModernCheckBox}"/>
                 <CheckBox x:Name="ShowTrayIconCheck"
                           Content="Show tray icon while extracting (with progress)"
                           Style="{StaticResource ModernCheckBox}"/>
